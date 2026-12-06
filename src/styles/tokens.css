@@ -1,0 +1,67 @@
+:root {
+  /* Brand & Surfaces (Figma RAQEEB Design System + Hi-Fi) */
+  --color-primary: #0b5d4b;
+  --color-primary-pressed: #084739;
+  --color-primary-bar: #0c6653;
+  --color-primary-tint: #e0eeea;
+  --color-primary-tint-soft: #eef5f2;
+  --color-header-border: #75a39a;
+
+  --color-secondary: #1d4e89;
+  --color-link: #174d82;
+  --color-info-bg: #e3ebf7;
+
+  --color-bg: #f4f7f5;
+  --color-surface: #ffffff;
+  --color-backdrop: rgba(8, 27, 25, 0.45);
+
+  /* Text */
+  --color-text: #081b19;
+  --color-text-ds: #14211c;
+  --color-text-muted: #475b56;
+  --color-text-subtle: #405651;
+  --color-text-on-primary: #ffffff;
+
+  /* Borders */
+  --color-border: #d8dfdc;
+  --color-border-strong: #6e7e77;
+  --color-disabled-bg: #dde3e0;
+  --color-disabled-text: #4a5a54;
+
+  /* Semantic */
+  --color-success: #17692e;
+  --color-success-strong: #16663c;
+  --color-warning-bg: #fff3df;
+  --color-warning-border: #c29358;
+  --color-warning-text: #683500;
+  --color-warning-number: #914800;
+  --color-error: #c52118;
+  --color-error-ds: #b3261e;
+  --color-error-bg: #fcedec;
+  --color-error-tint: #f3e2e1;
+  --color-review-bg: #eae6f8;
+  --color-review-text: #4a2d8c;
+  --color-verified-bg: #e0f2f1;
+  --color-verified-text: #00695c;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-urdu: 'Noto Nastaliq Urdu', 'Inter', serif;
+
+  /* Spacing & Radii */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+
+  --radius-card: 11px;
+  --radius-control: 12px;
+  --radius-hero: 16px;
+  --radius-pill: 20px;
+  --radius-chip: 24px;
+
+  /* Layout */
+  --app-max-width: 412px;
+  --header-height: 61px;
+  --bottom-nav-height: 63px;
+}
