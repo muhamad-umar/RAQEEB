@@ -1,5 +1,5 @@
 import { Image as ImageIcon, TriangleAlert } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Button from '../components/common/Button';
 import PageHeading from '../components/common/PageHeading';
@@ -13,13 +13,14 @@ import { localizeAddressDefault, localizeCategory } from '../utils/i18n';
 export default function ReviewComplaint() {
   const navigate = useNavigate();
   const { isUrdu, t } = useLanguage();
-  const { draft, resetDraft } = useReportDraft();
+  const { draft } = useReportDraft();
 
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const submittedRef = useRef(false);
 
   useEffect(() => {
-    if (!draft.category) {
+    if (!draft.category && !submittedRef.current) {
       navigate('/report', { replace: true });
     }
   }, [draft.category, navigate]);
@@ -66,7 +67,7 @@ export default function ReviewComplaint() {
       } catch {
         // ignore storage error
       }
-      resetDraft();
+      submittedRef.current = true;
       navigate('/report/success', { state: { complaint }, replace: true });
     } catch (err) {
       if (uploadedResult.uploadedPhotos.length > 0) {

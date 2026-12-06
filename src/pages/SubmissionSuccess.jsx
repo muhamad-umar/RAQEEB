@@ -1,13 +1,20 @@
 import { CheckCircle2 } from 'lucide-react';
+import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import Button from '../components/common/Button';
 import { useLanguage } from '../context/LanguageContext';
+import { useReportDraft } from '../context/ReportDraftContext';
 import { formatDateTime } from '../utils/formatters';
 
 export default function SubmissionSuccess() {
   const navigate = useNavigate();
   const location = useLocation();
   const { isUrdu, t } = useLanguage();
+  const { resetDraft } = useReportDraft();
+
+  useEffect(() => {
+    resetDraft();
+  }, [resetDraft]);
 
   let complaint = location.state?.complaint || null;
   if (!complaint) {

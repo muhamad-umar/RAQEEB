@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useCallback, useContext, useState } from 'react';
 
 const DEFAULT_LOCATION = {
   address: 'Main Boulevard, Faisalabad',
@@ -25,25 +25,25 @@ const ReportDraftContext = createContext(null);
 export function ReportDraftProvider({ children }) {
   const [draft, setDraft] = useState(INITIAL_DRAFT);
 
-  function updateDraft(patch) {
+  const updateDraft = useCallback((patch) => {
     setDraft((prev) => ({ ...prev, ...patch }));
-  }
+  }, []);
 
-  function updateLocation(patch) {
+  const updateLocation = useCallback((patch) => {
     setDraft((prev) => ({
       ...prev,
       location: { ...prev.location, ...patch },
     }));
-  }
+  }, []);
 
-  function addPhotos(items) {
+  const addPhotos = useCallback((items) => {
     setDraft((prev) => ({
       ...prev,
       photos: [...prev.photos, ...items].slice(0, 4),
     }));
-  }
+  }, []);
 
-  function removePhoto(id) {
+  const removePhoto = useCallback((id) => {
     setDraft((prev) => {
       const target = prev.photos.find((p) => p.id === id);
       if (target?.previewUrl) {
@@ -54,7 +54,7 @@ export function ReportDraftProvider({ children }) {
         photos: prev.photos.filter((p) => p.id !== id),
       };
     });
-  }
+  }, []);
 
   function hasUnsavedWork() {
     return Boolean(
@@ -66,7 +66,7 @@ export function ReportDraftProvider({ children }) {
     );
   }
 
-  function resetDraft() {
+  const resetDraft = useCallback(() => {
     setDraft((prev) => {
       prev.photos.forEach((p) => {
         if (p.previewUrl) URL.revokeObjectURL(p.previewUrl);
@@ -76,7 +76,7 @@ export function ReportDraftProvider({ children }) {
         location: { ...DEFAULT_LOCATION },
       };
     });
-  }
+  }, []);
 
   return (
     <ReportDraftContext.Provider
