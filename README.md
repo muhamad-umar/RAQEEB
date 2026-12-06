@@ -18,11 +18,27 @@ Mobile-first civic issue reporting, verification, and resolution web application
 - **S-11 Notifications:** Read/unread notification feed with mark-as-read and mark-all-read persistence.
 - **S-12 Profile & Language:** Demo citizen profile, English / اردو language preference synced locally and in `profiles`, and logout.
 
-## Tech Stack
+## Technology Stack
 
-- React 19 + Vite 6 + React Router DOM 7
-- `@supabase/supabase-js` + Supabase Postgres, Storage, and Edge Functions (`raqeeb-api`)
-- `lucide-react` icons
+### Frontend & UI
+- **Framework:** React 19 (`react`, `react-dom` `^19.0.0`) with Context API (`AuthContext`, `LanguageContext`, `ReportDraftContext`)
+- **Build Tool:** Vite 6 (`vite` `^6.1.0`, `@vitejs/plugin-react` `^4.3.4`)
+- **Routing:** React Router DOM 7 (`react-router-dom` `^7.2.0`)
+- **Styling & Design Tokens:** Vanilla CSS with custom properties in [`src/styles/tokens.css`](./src/styles/tokens.css) and [`src/styles/global.css`](./src/styles/global.css) synced with Figma
+- **Icons:** `lucide-react` (`^0.475.0`)
+- **Typography & Bilingual RTL Support:** **Inter** and **Noto Nastaliq Urdu** (Google Fonts) with full English (`LTR`) and Urdu (`RTL`, `dir="rtl"`) localization in [`src/utils/i18n.js`](./src/utils/i18n.js)
+- **Browser APIs:** Geolocation API (`navigator.geolocation`), Object URL / File API, `localStorage`, and `sessionStorage`
+
+### Backend, Database & Storage
+- **Database:** Supabase PostgreSQL with Row-Level Security (RLS) enabled on all 5 tables (`profiles`, `complaints`, `complaint_photos`, `complaint_status_history`, `notifications`) via [`supabase/migrations/`](./supabase/migrations/)
+- **Serverless API:** Supabase Edge Functions (Deno / TypeScript) in [`supabase/functions/raqeeb-api/index.ts`](./supabase/functions/raqeeb-api/index.ts)
+- **Object Storage:** Supabase Storage private bucket (`complaint-images`) using time-limited signed upload and read URLs
+- **Client SDK:** `@supabase/supabase-js` (`^2.49.1`)
+
+### Design & Deployment
+- **UI/UX Design:** Figma (Design System variables, text/effect styles, reusable component sets, and Hi-Fi screens)
+- **Hosting & Routing:** Vercel with SPA fallback rewrites in [`vercel.json`](./vercel.json)
+- **Version Control:** Git & GitHub
 
 ## Setup Instructions
 
