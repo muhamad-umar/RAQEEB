@@ -1,7 +1,11 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL || '').trim();
+const supabaseAnonKey = (
+  import.meta.env.VITE_SUPABASE_ANON_KEY ||
+  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+  ''
+).trim();
 
 export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
 
@@ -18,8 +22,12 @@ export const STORAGE_BUCKET = 'complaint-images';
 
 export async function invokeRaqeebApi(action, payload = {}) {
   if (!supabase) {
+    const missing = [
+      !supabaseUrl && 'VITE_SUPABASE_URL',
+      !supabaseAnonKey && 'VITE_SUPABASE_ANON_KEY',
+    ].filter(Boolean);
     throw new Error(
-      'Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to your .env file.',
+      `Supabase is not configured in this build (missing: ${missing.join(', ')}). Ensure they are set in .env (local) or Vercel Environment Variables and redeploy.`,
     );
   }
 

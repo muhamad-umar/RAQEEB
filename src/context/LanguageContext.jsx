@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { updatePreferredLanguage } from '../services/complaintService';
 import { STRINGS } from '../utils/i18n';
 
@@ -27,7 +27,7 @@ export function LanguageProvider({ children }) {
     }
   }, [language]);
 
-  async function setLanguage(nextLang, syncBackend = true) {
+  const setLanguage = useCallback(async (nextLang, syncBackend = true) => {
     const normalized = nextLang === 'ur' ? 'ur' : 'en';
     setLanguageState(normalized);
     if (syncBackend) {
@@ -37,11 +37,15 @@ export function LanguageProvider({ children }) {
         // local preference persists even if offline
       }
     }
-  }
+  }, []);
 
-  function toggleLanguage() {
-    setLanguage(language === 'en' ? 'ur' : 'en');
-  }
+  const toggleLanguage = useCallback(() => {
+    setLanguageState((prev) => {
+      const next = prev === 'en' ? 'ur' : 'en';
+      updatePreferredLanguage(next).catch(() => {});
+      return next;
+    });
+  }, []);
 
   const isUrdu = language === 'ur';
   const t = STRINGS[isUrdu ? 'ur' : 'en'];
